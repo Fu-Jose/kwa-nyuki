@@ -59,10 +59,11 @@ const featured = products.slice(0, 4);
 
   <section id="story" class="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2 md:items-center md:px-8 md:py-32">
     <div class="reveal-on-scroll overflow-hidden rounded-3xl">
+      {/* Without the client's own photo, no stock poster: "#t=0.1" makes browsers (iOS Safari too) show the video's first frame. */}
       {home.storyVideo ? (
         <video
-          src={home.storyVideo}
-          poster={sanityImageUrl(story.image, { w: 1200, q: 75, auto: "format" })}
+          src={home.storyImage ? home.storyVideo : `${home.storyVideo}#t=0.1`}
+          poster={home.storyImage && sanityImageUrl(home.storyImage, { w: 1200, q: 75, auto: "format" })}
           controls
           playsinline
           preload="metadata"

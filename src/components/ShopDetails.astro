@@ -15,7 +15,7 @@ interface Props {
 const { lang, settings, emailSubject, className = "" } = Astro.props;
 const t = useTranslations(lang);
 
-const { address, hours, email, phone } = getContactDetails(settings, lang);
+const { address, email, phone } = getContactDetails(settings, lang);
 const mailto = emailSubject ? `mailto:${email}?subject=${encodeURIComponent(emailSubject)}` : `mailto:${email}`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
 
@@ -31,10 +31,6 @@ const linkClass =
     <dd>
       <a class={linkClass} href={directions} target="_blank" rel="noopener">{t.contact.directions}</a>
     </dd>
-  </div>
-  <div>
-    <dt class="uppercase tracking-[0.2em] text-sage">{t.contact.hoursLabel}</dt>
-    <dd class="mt-1">{hours}</dd>
   </div>
   <div>
     <dt class="uppercase tracking-[0.2em] text-sage">{t.contact.emailLabel}</dt>

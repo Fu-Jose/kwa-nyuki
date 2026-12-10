@@ -11,6 +11,7 @@ export interface PrivacyOwner {
   address: string;
   email: string;
   vatNumber: string | null;
+  pec: string | null;
   /** Video host of the home video when it is not Sanity (e.g. the stock video on Pexels). */
   externalVideoHost: string | null;
 }
@@ -24,6 +25,7 @@ export const privacyUpdated = "2026-11-03";
 
 export function getPrivacyText(lang: Lang, owner: PrivacyOwner): { title: string; updated: string; sections: PrivacySection[] } {
   const vat = owner.vatNumber;
+  const pec = owner.pec;
   const video = owner.externalVideoHost;
 
   if (lang === "en") {
@@ -34,7 +36,7 @@ export function getPrivacyText(lang: Lang, owner: PrivacyOwner): { title: string
         {
           heading: "Who is responsible for your data",
           paragraphs: [
-            `The data controller is ${owner.name}${vat ? ` (VAT no. ${vat})` : ""}, ${owner.address}. You can contact us at ${owner.email}.`,
+            `The data controller is ${owner.name}${vat ? ` (VAT no. ${vat})` : ""}, ${owner.address}. You can contact us at ${owner.email}${pec ? ` or by certified email (PEC) at ${pec}` : ""}.`,
           ],
         },
         {
@@ -83,7 +85,7 @@ export function getPrivacyText(lang: Lang, owner: PrivacyOwner): { title: string
         {
           heading: "Qui est responsable de vos données",
           paragraphs: [
-            `Le responsable du traitement est ${owner.name}${vat ? ` (n° TVA ${vat})` : ""}, ${owner.address}. Vous pouvez nous écrire à ${owner.email}.`,
+            `Le responsable du traitement est ${owner.name}${vat ? ` (n° TVA ${vat})` : ""}, ${owner.address}. Vous pouvez nous écrire à ${owner.email}${pec ? ` ou par courrier électronique certifié (PEC) à ${pec}` : ""}.`,
           ],
         },
         {
@@ -131,7 +133,7 @@ export function getPrivacyText(lang: Lang, owner: PrivacyOwner): { title: string
       {
         heading: "Chi è il titolare dei dati",
         paragraphs: [
-          `Il titolare del trattamento è ${owner.name}${vat ? ` (P.IVA ${vat})` : ""}, ${owner.address}. Potete scriverci a ${owner.email}.`,
+          `Il titolare del trattamento è ${owner.name}${vat ? ` (P.IVA ${vat})` : ""}, ${owner.address}. Potete scriverci a ${owner.email}${pec ? ` o via PEC a ${pec}` : ""}.`,
         ],
       },
       {

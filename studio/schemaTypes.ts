@@ -314,7 +314,7 @@ export const home = defineType({
       name: "storyVideo",
       title: "Video del racconto (facoltativo)",
       fieldset: "story",
-      description: `Se caricate un video, accanto al racconto si vede il video al posto della foto (la foto fa da anteprima prima che parta). Come per la foto, basta caricarlo nella versione italiana. ${VIDEO_FORMAT_HINT}`,
+      description: `Se caricate un video, accanto al racconto si vede il video al posto della foto. La foto, se c'è, fa da anteprima prima che il video parta; senza foto si vede il primo fotogramma del video. Come per la foto, basta caricarlo nella versione italiana. ${VIDEO_FORMAT_HINT}`,
       type: "file",
       options: { accept: "video/mp4" },
       validation: videoSizeRule,
@@ -403,20 +403,9 @@ export const siteSettings = defineType({
         "Via, numero, CAP e paese, ad esempio «Via Roma 1, 53024 Montalcino (SI), Italia». Si scrive una volta sola e vale per tutte le lingue. Compare nelle pagine Contatti e Prodotti, e la mappa e il link «Indicazioni stradali» puntano qui. Controllatelo bene: chi viene in fattoria segue questo indirizzo.",
       type: "string",
     }),
-    defineField({
-      name: "hours",
-      title: "Orari della bottega",
-      fieldset: "contact",
-      description:
-        "Quando si può venire a comprare in fattoria, scritto per ogni lingua, ad esempio «Ven–Dom, 10:00–18:00». Una lingua lasciata vuota mostra gli orari scritti in italiano.",
-      type: "object",
-      options: { collapsible: false },
-      fields: [
-        defineField({ name: "it", title: "In italiano", type: "string" }),
-        defineField({ name: "fr", title: "In francese", type: "string" }),
-        defineField({ name: "en", title: "In inglese", type: "string" }),
-      ],
-    }),
+    // The farm shop hours were removed from the site (2026-12): kept hidden so the value already
+    // saved does not show up in the Studio as an unknown field.
+    defineField({ name: "hours", type: "object", hidden: true, fields: [{ name: "it", type: "string" }, { name: "fr", type: "string" }, { name: "en", type: "string" }] }),
     defineField({
       name: "email",
       title: "Email",
@@ -472,6 +461,16 @@ export const siteSettings = defineType({
       type: "string",
       validation: (Rule) =>
         Rule.regex(/^\d{11}$/).error("La Partita IVA è fatta di 11 cifre, senza spazi né lettere."),
+    }),
+    defineField({
+      name: "pec",
+      title: "PEC",
+      fieldset: "business",
+      description:
+        "L'indirizzo di posta elettronica certificata dell'attività, ad esempio kwanyuki@pec.it. Compare in fondo a ogni pagina accanto alla Partita IVA e nella pagina Privacy. Lasciate vuoto per non mostrarlo.",
+      type: "string",
+      validation: (Rule) =>
+        Rule.email().error("Controllate l'indirizzo PEC: deve essere del tipo nome@pec.it."),
     }),
     defineField({
       name: "seoTitles",

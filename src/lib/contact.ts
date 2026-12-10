@@ -1,5 +1,5 @@
 import type { SiteSettings } from "../content/fallback";
-import { defaultLang, siteName, type Lang } from "../i18n/ui";
+import { siteName, type Lang } from "../i18n/ui";
 import { useTranslations, type PageKey } from "../i18n/utils";
 
 /**
@@ -10,8 +10,6 @@ export function getContactDetails(settings: SiteSettings, lang: Lang) {
   const t = useTranslations(lang);
   return {
     address: settings.address?.trim() || t.contact.address,
-    // Hours fall back to the Italian ones the client wrote before the built-in placeholder.
-    hours: settings.hours?.[lang]?.trim() || settings.hours?.[defaultLang]?.trim() || t.contact.hours,
     email: settings.email?.trim() || t.contact.email,
     phone: settings.phone?.trim() || null,
   };
@@ -22,6 +20,7 @@ export function getBusinessDetails(settings: SiteSettings) {
   return {
     legalName: settings.legalName?.trim() || siteName,
     vatNumber: settings.vatNumber?.trim() || null,
+    pec: settings.pec?.trim() || null,
   };
 }
 

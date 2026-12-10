@@ -12,7 +12,7 @@ interface Props {
 
 const { lang, settings } = Astro.props;
 const t = useTranslations(lang);
-const { legalName, vatNumber } = getBusinessDetails(settings);
+const { legalName, vatNumber, pec } = getBusinessDetails(settings);
 ---
 
 <footer
@@ -78,6 +78,7 @@ const { legalName, vatNumber } = getBusinessDetails(settings);
     <p>
       © {new Date().getFullYear()} {legalName}. {t.footer.rights}
       {vatNumber && <span class='whitespace-nowrap'>{t.legal.vat} {vatNumber}</span>}
+      {pec && <span class='whitespace-nowrap'>· PEC {pec}</span>}
     </p>
     <a
       href={pagePath(lang, 'privacy')}

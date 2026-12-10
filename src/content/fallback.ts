@@ -52,11 +52,10 @@ export type SiteSettings = {
   phone?: string | null;
   /** From Site Settings; one address for every language. */
   address?: string | null;
-  /** From Site Settings; shop hours written per language. */
-  hours?: Partial<Record<Lang, string | null>> | null;
-  /** From Site Settings: official business name and VAT number (legal notice in the footer). */
+  /** From Site Settings: official business name, VAT number and PEC (legal notice in the footer). */
   legalName?: string | null;
   vatNumber?: string | null;
+  pec?: string | null;
   /** From Site Settings: Google/browser title per page and language; empty = default in i18n/ui.ts. */
   seoTitles?: Partial<Record<"home" | "farm" | "products" | "news" | "contact", Partial<Record<Lang, string | null>> | null>> | null;
 };

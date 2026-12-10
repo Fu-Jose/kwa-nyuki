@@ -104,9 +104,9 @@ const settingsQuery = groq`*[_type == "siteSettings"][0] {
   email,
   phone,
   address,
-  hours,
   legalName,
   vatNumber,
+  pec,
   seoTitles
 }`;
 

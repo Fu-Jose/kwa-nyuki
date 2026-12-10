@@ -12,7 +12,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const settings = await getSiteSettings();
-const { legalName, vatNumber } = getBusinessDetails(settings);
+const { legalName, vatNumber, pec } = getBusinessDetails(settings);
 const { address, email } = getContactDetails(settings, lang);
 const videoHost = (() => {
   try {
@@ -23,7 +23,7 @@ const videoHost = (() => {
   }
 })();
 
-const privacy = getPrivacyText(lang, { name: legalName, address, email, vatNumber, externalVideoHost: videoHost });
+const privacy = getPrivacyText(lang, { name: legalName, address, email, vatNumber, pec, externalVideoHost: videoHost });
 const updated = new Date(privacyUpdated).toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" });
 ---
 
